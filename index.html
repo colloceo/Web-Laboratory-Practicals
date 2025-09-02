@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Manager — CRUD (GitHub Pages)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>Task Manager <span class="badge">CRUD</span></h1>
+    <p class="subtitle">Vanilla JS • LocalStorage • Deployable on GitHub Pages • CI checks</p>
+    <nav class="nav">
+      <a href="#list">All Tasks</a>
+      <a href="#new">New Task</a>
+      <a href="#import">Import/Export</a>
+    </nav>
+  </header>
+
+  <main class="container grid">
+    <section id="new" class="card">
+      <h2>Create / Update Task</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id" />
+        <div class="field">
+          <label for="title">Title</label>
+          <input id="title" required placeholder="e.g., Fix navbar bug" />
+        </div>
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" placeholder="Optional notes"></textarea>
+        </div>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="todo">To Do</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Save</button>
+          <button type="reset" class="btn">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="list" class="card">
+      <h2>Tasks</h2>
+      <div class="toolbar">
+        <input id="search" placeholder="Search by title..." />
+        <select id="filter-status">
+          <option value="all">All</option>
+          <option value="todo">To Do</option>
+          <option value="in-progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+        <button id="clear-all" class="btn danger outline">Clear All</button>
+      </div>
+      <ul id="task-list" class="list"></ul>
+      <p id="empty" class="muted">No tasks yet. Add one ↑</p>
+    </section>
+
+    <section id="import" class="card">
+      <h2>Import / Export</h2>
+      <div class="actions">
+        <button id="export-json" class="btn">Export JSON</button>
+        <label class="btn">
+          Import JSON
+          <input type="file" id="import-json" accept="application/json" style="display:none">
+        </label>
+      </div>
+      <p class="muted small">Exports your tasks to a JSON file; imports will replace your current list.</p>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p class="muted small">
+      Built for Web App Lab — GitHub Pages compatible. Source: <code>index.html</code>, <code>app.js</code>, <code>logic.js</code>, <code>styles.css</code>.
+    </p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
